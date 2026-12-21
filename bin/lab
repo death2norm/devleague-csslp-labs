@@ -1,0 +1,12 @@
+#!/bin/bash
+# Shortcuts for the CSSLP labs. The lab guides show the full commands; these are the same commands.
+case "$1" in
+  juice-up)   docker run -d --name juice-shop --network labnet -p 3000:3000 bkimminich/juice-shop ;;
+  juice-down) docker rm -f juice-shop ;;
+  zap)        docker run --rm --network labnet -v "$PWD/reports:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://juice-shop:3000 -j -r zap-baseline.html ;;
+  td-up)      docker run -d --name threat-dragon -p 8080:3000 --env-file threat-dragon/.env owasp/threat-dragon:stable ;;
+  td-down)    docker rm -f threat-dragon ;;
+  status)     docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}' ;;
+  clean)      docker rm -f juice-shop threat-dragon 2>/dev/null; docker image prune -f ;;
+  *) echo "usage: lab juice-up|juice-down|zap|td-up|td-down|status|clean" ;;
+esac

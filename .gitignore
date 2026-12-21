@@ -1,0 +1,11 @@
+# Keep secrets and bulky lab output out of any repository a student publishes
+threat-dragon/.env
+.env
+*.key
+cosign.key
+cosign.password
+reports/*.html
+reports/*.json
+!reports/.gitkeep
+node_modules/
+*.zip
