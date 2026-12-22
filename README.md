@@ -5,7 +5,7 @@ The lab environment for the DevLeague CSSLP course. Every lab runs here, in your
 ## Get Started
 
 1. Select **Use this template**, then **Open in a codespace**. Choose the **2-core** machine if asked.
-2. Wait until the terminal says **CSSLP lab codespace ready** (a few minutes the first time).
+2. Wait for the build (a few minutes the first time). If asked whether you trust the authors, select **Trust Folder & Continue**. You're ready when the terminal shows a line ending in **$**.
 3. Follow your Week 0 Setup Checklist and the Codespaces Quick Start in Moodle.
 
 ## Handy Commands
